@@ -26,6 +26,19 @@ const projects = [
         featured: true // Shows on homepage
     },
     {
+        id: "spotter",
+        title: "Spotter",
+        status: "active",
+        description: "Your training, directed. Spotter turns raw workout footage from any day into a beat-synced, cinematic montage, locally on a Mac, with Claude as the editor.",
+        fullDescription: "Spotter analyses the footage and the music in code: pose on every frame, exercise recognition learned from your own labels, frame-accurate reps, beats, the drop and every kick and snare. A story map decides what each moment of the song needs, the planner picks the shots (hero rep on the drop, slow-mo for grinders), and every rep's drive is synced to a real hit. Colour is graded for the athlete and titles are composited behind them.",
+        technologies: ["Python", "MediaPipe", "librosa", "ffmpeg", "OpenCV", "Claude Code"],
+        collaboration: "Independent project",
+        links: {
+            site: "/spotter/"
+        },
+        featured: false
+    },
+    {
         id: "speaker-stream",
         title: "SpeakerStream",
         status: "completed",

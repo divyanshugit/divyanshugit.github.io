@@ -4,6 +4,8 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+  repository_dispatch:
+    types: [spotter-updated]      # sent by the spotter repo when its page changes
 
 permissions:
   contents: read
@@ -32,6 +34,24 @@ jobs:
         
       - name: Build site
         run: npm run build
+
+      # /spotter/ is published from the spotter repo's site/ folder, so its source stays there.
+      - name: Fetch the Spotter page
+        uses: actions/checkout@v4
+        with:
+          repository: divyanshugit/spotter
+          token: ${{ secrets.SPOTTER_TOKEN || github.token }}   # SPOTTER_TOKEN only needed while spotter is private
+          path: .spotter
+          sparse-checkout: |
+            site
+            assets/mark.svg
+          sparse-checkout-cone-mode: false
+
+      - name: Add the Spotter page to the site
+        run: |
+          mkdir -p _site/spotter
+          cp -R .spotter/site/. _site/spotter/
+          cp .spotter/assets/mark.svg _site/spotter/mark.svg
         
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
