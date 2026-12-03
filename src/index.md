@@ -7,7 +7,7 @@ description: "Divyanshu Kumar, AI Research Engineer at Anaconda. I make AI syste
 hello: "Divyanshu here."
 lead: "I make AI systems efficient, secure and private, and find out what breaks when they are."
 # Papers shown on the home page, in this order (ids from src/data/publications.js)
-selected: [graphreasoning, agentredteaming, multimodalredteaming, cbrnllm, kumar2025nfl, kumar2024sagert, kumar2024vulnerabilities]
+selected: [codingagentrisks, slotattack, graphreasoning, agentredteaming, multimodalredteaming, cbrnllm, kumar2025nfl, kumar2024sagert, kumar2024vulnerabilities]
 newsCount: 5
 ---
 <section class="hero" id="hero">

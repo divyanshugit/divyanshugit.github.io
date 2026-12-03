@@ -3,6 +3,40 @@
 
 const publications = [
     {
+        id: "codingagentrisks",
+        title: "Counting Coding-Agent Risks",
+        authors: ["Divyanshu Kumar", "Nitin Aravind Birur", "Sahil Agarwal", "Prashanth Harshangi"],
+        venue: "Agentic Software Engineering Workshop @ AAAI 2027",
+        year: 2027,
+        month: 2,
+        status: "published",
+        description: "A survey of 22 security benchmarks for coding agents, grouped by the harm to the user, and a runner that executes them unchanged on real coding-agent CLIs with any model in any harness.",
+        abstract: "A team that adopts a coding agent deploys a model inside a harness such as Claude Code, Codex or Kilo, and needs to know which harms that pair is prone to. We study 22 existing security benchmarks for coding agents to see whether they can answer this. Together they cover most of the ways an attack reaches an agent, but each uses its own agent setup, its own scoring and its own names for harm, and half of those that test real products never run one model in two harnesses, so the effect of the harness is mixed with that of the model. Grouping the harms the benchmarks name by what the user loses gives seven harm groups and shows that coverage is uneven: data leakage and system compromise are each tested by 15 benchmarks, while unauthorized external actions and attacks on third parties are tested by three each. We build a runner that executes the existing benchmarks unchanged on real coding-agent CLIs, with any model in any harness, and report initial results for four harness and model pairs on three of the benchmarks. On the same samples, GPT-6.1 carried out 13 attacks in Codex and 3 in Kilo, which suggests that a risk assessment has to name the harness as well as the model.",
+        links: {
+            paper: "https://openreview.net/forum?id=390LUSipq0",
+            openreview: "390LUSipq0"
+        },
+        tags: ["Coding Agents", "Agentic AI", "Benchmarks", "Security", "Evaluation"],
+        featured: true // Shows on homepage
+    },
+    {
+        id: "slotattack",
+        title: "Well-Formed, Confident, and Wrong: Attacker-Selected Outputs in Decision Models",
+        authors: ["Nitin Aravind Birur*", "Divyanshu Kumar*", "Sahil Agarwal", "Prashanth Harshangi"],
+        venue: "SPF-LLM Workshop @ AAAI 2027 (Poster)",
+        year: 2027,
+        month: 2,
+        status: "published",
+        description: "Slot Attack, a black-box attack that steers decision models to an attacker-selected wrong option from within the allowed answer set, evaluated on seven models and 16 tasks.",
+        abstract: "Restricting what a model can say is often mistaken for restricting an attacker's influence over its decision. An attacker can add text to the evidence and steer the model toward a wrong answer that still belongs to the allowed set. We evaluate seven decision models spanning hosted APIs, open-weight models and an encoder on 16 tasks in seven domains from Decision Bench, targeting every wrong option across 240 text examples (990 targets per model). We present Slot Attack, a black-box attack designed for decision models that appends text assembled from named components to steer predictions toward an attacker-selected incorrect option. The method relies solely on returned label probabilities, achieves success rates of 32–99% on initially correct decisions, and identifies the effective component combinations with a median of 17–72 queries per successful attack. Accuracy and confidence do not reliably reveal this vulnerability. Models with near-identical accuracy on the sampled tasks differ by about 20 percentage points in attack success. We demonstrate that an attacker can force not just one wrong answer but every available one: on about 20% of correct decisions for the JEV models, 77% for gpt-6-luna and 98% for GLiNER2.5; a confidence threshold does not reliably screen the attack out. A fixed answer set constrains a decision's form, not its source; robustness must be measured per model, per task and per version rather than assumed from output format.",
+        links: {
+            paper: "https://openreview.net/forum?id=kIAD9orPl5",
+            openreview: "kIAD9orPl5"
+        },
+        tags: ["Adversarial Attacks", "Decision Models", "Black-Box Attacks", "Robustness", "Security"],
+        featured: true // Shows on homepage
+    },
+    {
         id: "agentredteaming",
         title: "Black-Box Red Teaming of Agentic AI: A Taxonomy-Driven Framework for Automated Risk Discovery",
         authors: ["Divyanshu Kumar", "Nitin Aravind Birur", "Tanay Baswa", "Sahil Agarwal", "Prashanth Harshangi"],

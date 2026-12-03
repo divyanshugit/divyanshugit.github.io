@@ -3,6 +3,16 @@
 
 const news = [
     {
+        id: "aaai-2027-workshops",
+        date: "Dec 2026",
+        content: "Two papers accepted to <b>AAAI 2027</b> workshops in Montréal: one at Agentic Software Engineering (AgenticSE) and one at Security &amp; Privacy Foundations for LLMs (SPF-LLM).",
+        featured: true,
+        links: {
+            "AgenticSE": "https://openreview.net/forum?id=390LUSipq0",
+            "SPF-LLM": "https://openreview.net/forum?id=kIAD9orPl5"
+        }
+    },
+    {
         id: "anaconda-acquisition",
         date: "Aug 2026",
         content: "<b>Anaconda</b> acquired <b>Enkrypt AI</b>. Continuing my AI safety and evaluation research at Anaconda as an AI Research Engineer.",
