@@ -5,6 +5,7 @@ pagination:
   size: 1
   alias: p
 permalink: "/publications/{{ p.id }}.html"
+mascot: true
 eleventyComputed:
   title: "{{ p.title }}"
   description: "{{ p.title }}. {{ p.venueShort }}, {{ p.year }}."
@@ -25,7 +26,51 @@ eleventyComputed:
 {%- endif %}
 
 {%- if p.tags and p.tags.length %}
-<p class="small muted">{% for t in p.tags %}<span class="tag" style="margin:0 6px 0 0">{{ t }}</span>{% endfor %}</p>
+<p class="small muted tags">{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>
+{%- endif %}
+
+{%- set note = paperNotes[p.id] %}
+{%- if note %}
+<h2 id="short-version">the short version</h2>
+<p class="dek">{{ note.lead }}</p>
+<ol class="sb">
+{%- for s in note.story %}
+  <li>
+    <div class="sb-main">
+      <h2 class="sb-say">{{ s.say | safe }}</h2>
+      {%- if s.art %}
+      <div class="sb-art">{% paperArt p.id, s.art %}</div>
+      {%- endif %}
+      {%- if s.chat %}
+      <div class="sb-chat">{% for c in s.chat %}<p class="sb-{{ c[0] }}{% if c[2] %} sb-{{ c[2] }}{% endif %}">{{ c[1] }}</p>{% endfor %}</div>
+      {%- endif %}
+      {%- if s.flow %}
+      <p class="sb-flow">{% for f in s.flow %}{% if not loop.first %}<span class="sb-arrow" aria-hidden="true">→</span>{% endif %}<span class="sb-{{ f[1] }}">{{ f[0] }}</span>{% endfor %}</p>
+      {%- endif %}
+      {%- if s.key %}
+      <p class="sb-key"><span><i class="on"></i>{{ s.key[0] if s.key[0] else "the model gave in" }}</span><span><i class="off"></i>{{ s.key[1] if s.key[1] else "the model said no" }}</span></p>
+      {%- endif %}
+      {%- if s.grids %}
+      <div class="sb-grids">{% for g in s.grids %}<figure class="sb-grid">{% if g.size %}<span class="sb-sz sb-sz{{ g.size }}" aria-hidden="true"></span>{% endif %}{{ g.n | dots(g.of) | safe }}<figcaption><b>{{ g.show if g.show else g.n }}</b> {{ g.label }}</figcaption></figure>{% endfor %}</div>
+      {%- endif %}
+      {%- if s.bars %}
+      <div class="sb-bars">{% for g in s.bars %}<div class="sb-bar"><span class="sb-bar-l">{{ g.label }}</span><span class="sb-bar-t"><i style="width:{{ (g.value / g.max * 100) | round(1) }}%"></i></span><b>{{ g.show if g.show else g.value }}</b></div>{% endfor %}</div>
+      {%- endif %}
+      {%- if s.explain %}<div class="sb-explain">{{ s.explain | safe }}</div>{% endif %}
+          {%- if s.words %}<dl class="sb-words">{% for w in s.words %}<div><dt>{{ w[0] }}</dt><dd>{{ w[1] }}</dd></div>{% endfor %}</dl>{% endif %}
+    </div>
+    {% guide { pose: s.pose, w: 66, wp: 50 } %}
+  </li>
+{%- endfor %}
+</ol>
+{%- if note.so %}<p class="lead sb-so">{{ note.so | safe }}</p>{% endif %}
+{%- if note.figure %}
+<details class="sb-all">
+  <summary>All 26 models, in one chart</summary>
+  {% paperFigure p.id %}
+</details>
+{%- endif %}
+{%- if note.source %}<p class="small muted">{{ note.source }}</p>{% endif %}
 {%- endif %}
 
 <h2>cite</h2>

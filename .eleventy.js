@@ -386,6 +386,43 @@ module.exports = function (eleventyConfig) {
             + `<figcaption><span class="pl">Frontispiece</span>${mod.caption}</figcaption>`
             + `</figure>`;
     });
+    // ===== PAPER FIGURES (src/_includes/paper-figures/<paper id>.js) =====
+    // The one figure on a paper's page, drawn with the banner kit (same classes,
+    // same 1100 x 500 viewBox). Used by src/publications/paper.njk.
+    const PAPER_FIGS = path.join(__dirname, "src/_includes/paper-figures");
+    eleventyConfig.addWatchTarget("src/_includes/paper-figures/");
+    eleventyConfig.addShortcode("paperFigure", function (id) {
+        const file = path.join(PAPER_FIGS, id + ".js");
+        if (!fs.existsSync(file)) { console.warn(`[paper-figures] no figure "${id}"`); return ""; }
+        delete require.cache[require.resolve(BANNERS)];
+        delete require.cache[file];
+        const { render } = require(BANNERS);
+        const mod = require(file);
+        return `<figure class="bn" data-figure="${id}">`
+            + `<div class="bn__plate">${render(mod)}</div>`
+            + `<figcaption><span class="pl">Figure</span>${mod.caption}</figcaption>`
+            + `</figure>`;
+    });
+    // One panel's drawing on a paper page: src/_includes/paper-art/<id>.js, panel `name`,
+    // drawn with the kit in src/_includes/paper-art/_kit.js.
+    eleventyConfig.addShortcode("paperArt", function (id, name) {
+        const dir = path.join(__dirname, "src/_includes/paper-art");
+        const file = path.join(dir, id + ".js"), kitFile = path.join(dir, "_kit.js");
+        if (!fs.existsSync(file)) throw new Error(`[paper-art] no file for "${id}"`);
+        delete require.cache[kitFile];
+        delete require.cache[file];
+        const mod = require(file);
+        if (!mod[name]) throw new Error(`[paper-art] ${id} has no panel "${name}"`);
+        return require(kitFile).render(mod[name], id, name);
+    });
+    // A count as a grid of dots, ten to a row, the first n filled. The unit of the
+    // storyboards on the paper pages (src/_data/paperNotes/). `of` is 50 unless given.
+    eleventyConfig.addFilter("dots", function (n, of) {
+        const P = 13, R = 4.6, N = +of || 50, rows = Math.ceil(N / 10);
+        let c = "";
+        for (let i = 0; i < N; i++) c += `<circle cx="${P / 2 + (i % 10) * P}" cy="${P / 2 + Math.floor(i / 10) * P}" r="${R}" class="${i < n ? "on" : "off"}"/>`;
+        return `<svg viewBox="0 0 ${P * 10} ${P * rows}" role="img" aria-label="${n} of ${N}">${c}</svg>`;
+    });
     // ===== THE MARK (src/js/dmark.js, DESIGN.md "Mark") =====
     // Prints the exact D (ε = ∞) into an <svg data-dmark>, so it shows before and
     // without JS; dmark.js then mounts it on the global ε.
