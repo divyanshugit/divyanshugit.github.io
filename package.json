@@ -35,6 +35,9 @@
         "sharp": "^0.34.5",
         "terser": "^5.44.1"
     },
+    "overrides": {
+        "markdown-it": "14.3.3"
+    },
     "author": "Divyanshu Kumar",
     "license": "MIT",
     "engines": {
