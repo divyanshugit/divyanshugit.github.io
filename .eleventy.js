@@ -365,6 +365,50 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addFilter("stripHtml", (s) => String(s || "").replace(/<[^>]*>/g, ""));
     eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
 
+    // Extract h2/h3 headings from post HTML, inject stable slug ids + quiet # anchors,
+    // and return { html, items, h2Count } for the "On this page" outline (simple-post.njk).
+    eleventyConfig.addFilter("postToc", function (html) {
+        const src = String(html || "");
+        const items = [];
+        const used = Object.create(null);
+        const slugify = (s) => {
+            const base = s
+                .replace(/<[^>]*>/g, "")
+                .replace(/&(?:amp|#38);/gi, " and ")
+                .replace(/&(?:#39|apos|rsquo|lsquo);|['’‘]/gi, "")
+                .replace(/&[a-z0-9#]+;/gi, " ")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "") || "section";
+            let id = base, n = 2;
+            while (used[id]) { id = `${base}-${n++}`; }
+            used[id] = true;
+            return id;
+        };
+        const out = src.replace(/(<pre\b[\s\S]*?<\/pre>)|<(h[23])([^>]*)>([\s\S]*?)<\/\2>/gi, (m, pre, tag, attrs, inner) => {
+            if (pre) return pre;
+            const idMatch = attrs.match(/\bid=(["'])([^"']+)\1/i);
+            let id;
+            if (idMatch) {
+                id = idMatch[2];
+                used[id] = true;
+            } else {
+                id = slugify(inner);
+                attrs = `${attrs} id="${id}"`;
+            }
+            const plain = inner.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+            const safeLabel = plain.replace(/"/g, "&quot;");
+            const level = Number(tag[1]);
+            items.push({ level, id, text: plain });
+            return `<${tag}${attrs}>${inner}<a class="h-anchor" href="#${id}" aria-label="Link to section: ${safeLabel}">#</a></${tag}>`;
+        });
+        return {
+            html: out,
+            items,
+            h2Count: items.filter(i => i.level === 2).length
+        };
+    });
+
     // ===== PLACE PHOTOS: strip metadata, grade, make responsive variants =====
     // `directories.output` honours --output; the deprecated `dir` is only the config's default (_site)
     eleventyConfig.on("eleventy.before", async ({ directories, dir }) => { await placesImages({ output: (directories && directories.output) || (dir && dir.output) }); });

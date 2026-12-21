@@ -19,6 +19,8 @@ mascot: true
 {%- set at = pos[0] if pos.length else -1 -%}
 {%- set prevP = parts[at - 1] if at > 0 else null -%}
 {%- set nextP = parts[at + 1] if (at > -1 and at + 1 < parts.length) else null -%}
+{%- set toc = content | postToc -%}
+{%- set showToc = toc.h2Count >= 3 -%}
 
 <article class="post">
   <a class="back" href="/blog.html">← all posts</a>
@@ -26,10 +28,30 @@ mascot: true
   {%- if dek %}<p class="dek">{{ dek }}</p>{% endif %}
   <p class="post-meta"><span><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time></span><span>{{ mins }}</span>{% if series %}<span>{{ series.name }}, part {{ at + 1 }} of {{ parts.length }}</span>{% elif postTags.length %}<span>{{ postTags | join(", ") }}</span>{% endif %}</p>
 
+  {%- if showToc %}
+  <nav class="toc" id="toc" aria-label="On this page">
+    <p class="toc-head" aria-hidden="true">On this page</p>
+    <span class="toc-progress" aria-hidden="true"><i id="toc-bar"></i></span>
+    <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-list">
+      <span>On this page</span>
+      <span class="toc-count">{{ toc.h2Count }} sections</span>
+    </button>
+    <ol class="toc-list" id="toc-list">
+      {%- for item in toc.items %}
+      <li class="toc-h{{ item.level }}"><a href="#{{ item.id }}">{{ item.text | safe }}</a></li>
+      {%- endfor %}
+      {%- if references %}
+      <li class="toc-h2"><a href="#references">References</a></li>
+      {%- endif %}
+    </ol>
+    <a class="toc-top" href="#main" aria-label="Back to top">↑ top</a>
+  </nav>
+  {%- endif %}
+
   {%- if banner %}{% banner banner %}{% endif %}
 
   <div class="prose" data-prismjs-copy="copy" data-prismjs-copy-success="copied" data-prismjs-copy-error="press ⌘C to copy" data-prismjs-copy-timeout="1600">
-  {{ content | safe }}
+  {{ toc.html | safe }}
   </div>
 
   {%- if parts.length > 1 %}
@@ -41,7 +63,7 @@ mascot: true
   {%- endif %}
 
   {%- if references %}
-  <h2>references</h2>
+  <h2 id="references">references</h2>
   <div class="prose small">{{ references | generateReferences | safe }}</div>
   {%- endif %}
 
@@ -49,3 +71,4 @@ mascot: true
   {% guide { w: 132, cls: "g-post", poses: ["nod", "present"], data: { when: "view", appear: "", suggest: suggest, steps: [["nod", "Thanks for reading", 1500], ["present", { t: "If you’re curious:", suggest: true, req: true }, 3500]] } } %}
   <p class="endnote">If this was useful, or wrong somewhere, I’d like to hear it: <a href="/about.html#contact">write to me</a>.</p>
 </article>
+{%- if showToc %}<script defer src="{{ '/js/toc.js' | cacheBust }}"></script>{% endif %}
