@@ -12,7 +12,7 @@ newsCount: 5
 ---
 <section class="hero" id="hero">
   <div>
-    <div class="g-head">{% guide { w: 104, wp: 76, cls: "g-h1 g-hello", data: { when: "load", steps: [["wave", "Yo!", 2700]], again: [["nod", null, 1200]], hover: { sel: ".nav a", map: { "/publications.html": ["look", "my papers"], "/projects.html": ["look", "things I built"], "/blog.html": ["look", "what I write"], "/timeline.html": ["look", "my years so far"], "/places.html": ["look", "where I’ve been"], "/about.html": ["look", "about me"] } } } } %}<h1 class="hello">{{ hello }}</h1></div>
+    <div class="g-head">{% guide { w: 104, wp: 76, cls: "g-h1 g-hello", data: { when: "load", steps: [["wave", "Yo!", 2700]], again: [["nod", null, 1200]], hover: { sel: ".nav a", map: { "/publications.html": ["look", "my papers"], "/projects.html": ["look", "things I built"], "/blog.html": ["look", "what I write"], "/timeline.html": ["look", "my years so far"], "/places.html": ["look", "where I’ve been"], "/about.html": ["look", "about me"], "/cv.html": ["look", "my CV"] } } } } %}<h1 class="hello">{{ hello }}</h1></div>
     <p class="lead">{{ lead }}</p>
   </div>
 </section>

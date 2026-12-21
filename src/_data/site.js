@@ -18,7 +18,7 @@ module.exports = {
     { icon: "github", text: "GitHub", label: "GitHub", url: "https://github.com/divyanshugit" },
     { icon: "linkedin", text: "LinkedIn", label: "LinkedIn", url: "https://www.linkedin.com/in/divyanshuusingh/" },
     { icon: "x", text: "X", label: "X (Twitter)", url: "https://x.com/divyanshutwt" },
-    { icon: "cv", text: "CV", label: "CV (PDF)", url: "/assets/cv.pdf" }
+    { icon: "cv", text: "CV", label: "CV", url: "/cv.html" }
   ],
   nav: [
     { text: "Home", url: "/index.html", match: "/" },
@@ -27,7 +27,8 @@ module.exports = {
     { text: "Blog", url: "/blog.html", match: "/blog" },
     { text: "Timeline", url: "/timeline.html", match: "/timeline" },
     { text: "Places", url: "/places.html", match: "/places" },
-    { text: "About", url: "/about.html", match: "/about" }
+    { text: "About", url: "/about.html", match: "/about" },
+    { text: "CV", url: "/cv.html", match: "/cv" }
   ],
 
   // "revised" date on the title page = build date

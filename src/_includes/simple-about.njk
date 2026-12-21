@@ -62,7 +62,7 @@ mascot: true
 <h2 id="contact">contact</h2>
 <p>If any of this is your problem too, write to me:</p>
 <div class="mailrow"><a href="#" data-email="{{ site.emailObf }}" id="mail">{{ site.emailObf }}</a><button class="copy btn" type="button" id="copymail" hidden>copy email</button>{% guide { empty: true, pose: "thumbs", w: 64, wp: 64, poses: ["thumbs"], data: { when: "event:copied", appear: "", leave: "2400", steps: [["thumbs", "Copied!", 0]] } } %}</div>
-<p>I’m also on {% for l in site.links %}{% if l.url and l.icon != "cv" %}<a href="{{ l.url }}">{{ l.text }}</a>{% if not loop.last %}, {% endif %}{% endif %}{% endfor %} and there’s a <a href="/assets/cv.pdf">CV</a>.</p>
+<p>I’m also on {% for l in site.links %}{% if l.url and l.icon != "cv" %}<a href="{{ l.url }}">{{ l.text }}</a>{% if not loop.last %}, {% endif %}{% endif %}{% endfor %} and there’s a <a href="/cv.html">CV</a>.</p>
 <script>
   (function () { var a = document.getElementById('mail'); var e = 'kumardivy1999' + '@' + 'gmail.com';
     a.href = 'mailto:' + e; a.textContent = e;

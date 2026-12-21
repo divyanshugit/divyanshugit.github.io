@@ -1,0 +1,204 @@
+---
+layout: simple.njk
+title: CV
+description: "Curriculum Vitae of Divyanshu Kumar — AI Research Engineer at Anaconda. Publications, work & research experience, education, projects, open-source work, and skills."
+permalink: /cv.html
+extraCss:
+  - cv.css
+---
+<div class="cv-bar" aria-label="CV actions and quick navigation">
+  <nav class="cv-jump" aria-label="Jump to section">
+    <a href="#publications">Publications</a><span class="sep">·</span>
+    <a href="#experience">Experience</a><span class="sep">·</span>
+    <a href="#education">Education</a><span class="sep">·</span>
+    <a href="#projects">Projects</a><span class="sep">·</span>
+    <a href="#opensource">Open Source</a><span class="sep">·</span>
+    <a href="#skills">Skills</a>
+  </nav>
+  <div class="cv-actions">
+    <button class="cv-copy" type="button" id="cv-copy" hidden>Copy email</button>
+    <button class="btn cv-print" type="button" id="cv-print">Print / Save PDF</button>
+  </div>
+</div>
+
+<article class="cv-sheet" aria-label="Curriculum Vitae">
+  <header class="cv-head">
+    <h1 class="cv-name"><span class="cv-first">{{ cv.firstName }}</span> {{ cv.lastName }}</h1>
+    <p class="cv-pos">{{ cv.position }}</p>
+    <p class="cv-contact">
+      {%- for c in cv.contacts -%}
+        {%- if not loop.first %}<span class="sep" aria-hidden="true">|</span>{% endif -%}
+        {%- if c.kind == "email" -%}
+          <a href="/about.html#contact" id="cv-mail">{{ site.emailObf }}</a>
+        {%- else -%}
+          <a href="{{ c.url }}">{{ c.label }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </p>
+  </header>
+
+  <section class="cv-sec" id="publications" aria-labelledby="h-pub">
+    <h2 class="cv-sec-h" id="h-pub">Publications</h2>
+
+    <h3 class="cv-sub-h">Conference &amp; Workshop</h3>
+    <ul class="cv-list cv-pubs">
+      {%- for p in cv.publications.conference %}
+      <li>
+        {{ p.authors | safe }}.
+        “{% if p.id %}<a class="cv-pub-t" href="/publications/{{ p.id }}.html">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}.”
+        {{ p.venue | safe }}{% if p.pdf %} <a class="cv-pdf" href="{{ p.pdf }}">[PDF]</a>{% endif %}{% if p.id and paperNotes[p.id] %} <a class="cv-note" href="/publications/{{ p.id }}.html#short-version">[short version]</a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+
+    <h3 class="cv-sub-h">Preprint</h3>
+    <ul class="cv-list cv-pubs">
+      {%- for p in cv.publications.preprint %}
+      <li>
+        {{ p.authors | safe }}.
+        “{% if p.id %}<a class="cv-pub-t" href="/publications/{{ p.id }}.html">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}.”
+        {{ p.venue | safe }}{% if p.pdf %} <a class="cv-pdf" href="{{ p.pdf }}">[PDF]</a>{% endif %}{% if p.id and paperNotes[p.id] %} <a class="cv-note" href="/publications/{{ p.id }}.html#short-version">[short version]</a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="cv-fn">* Equal / shared first authorship.</p>
+  </section>
+
+  <section class="cv-sec" id="experience" aria-labelledby="h-exp">
+    <h2 class="cv-sec-h" id="h-exp">Work &amp; Research Experience</h2>
+    {%- for e in cv.experience %}
+    <div class="cv-entry">
+      <div class="cv-row">
+        <span class="cv-org">{% if e.workId %}<a href="/work/{{ e.workId }}.html">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</span>
+        <span class="cv-loc">{{ e.location }}</span>
+      </div>
+      <div class="cv-row cv-row--sub">
+        <span class="cv-role">{{ e.role }}</span>
+        <span class="cv-dates">{{ e.dates }}</span>
+      </div>
+      <ul class="cv-list">
+        {%- for b in e.bullets %}
+        <li>{{ b | safe }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section class="cv-sec" id="education" aria-labelledby="h-edu">
+    <h2 class="cv-sec-h" id="h-edu">Education</h2>
+    {%- for e in cv.education %}
+    <div class="cv-entry">
+      <div class="cv-row">
+        <span class="cv-org">{% if e.workId %}<a href="/work/{{ e.workId }}.html">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</span>
+        <span class="cv-loc">{{ e.location }}</span>
+      </div>
+      <div class="cv-row cv-row--sub">
+        <span class="cv-role">{{ e.role }}</span>
+        <span class="cv-dates">{{ e.dates }}</span>
+      </div>
+      <ul class="cv-list">
+        {%- for b in e.bullets %}
+        <li>{{ b | safe }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section class="cv-sec" id="projects" aria-labelledby="h-proj">
+    <h2 class="cv-sec-h" id="h-proj">Projects</h2>
+    {%- for p in cv.projects %}
+    <div class="cv-entry">
+      <div class="cv-row">
+        <span class="cv-org">{% if p.projectId %}<a href="/project/{{ p.projectId }}.html">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</span>
+        <span class="cv-loc">{{ p.location }}</span>
+      </div>
+      <div class="cv-row cv-row--sub">
+        <span class="cv-role">{{ p.role }}</span>
+        <span class="cv-dates">{{ p.dates }}</span>
+      </div>
+      <ul class="cv-list">
+        {%- for b in p.bullets %}
+        <li>{{ b | safe }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section class="cv-sec" id="opensource" aria-labelledby="h-oss">
+    <h2 class="cv-sec-h" id="h-oss">Open-Source Experience</h2>
+    {%- for o in cv.opensource %}
+    <div class="cv-entry">
+      <div class="cv-row">
+        <span class="cv-org">{% if o.workId %}<a href="/work/{{ o.workId }}.html">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}</span>
+        <span class="cv-loc">{{ o.location }}</span>
+      </div>
+      <div class="cv-row cv-row--sub">
+        <span class="cv-role">{{ o.org }}</span>
+        <span class="cv-dates">{{ o.dates }}</span>
+      </div>
+      <ul class="cv-list">
+        {%- for b in o.bullets %}
+        <li>{{ b | safe }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section class="cv-sec" id="skills" aria-labelledby="h-skills">
+    <h2 class="cv-sec-h" id="h-skills">Skills</h2>
+    <dl class="cv-skills">
+      {%- for s in cv.skills %}
+      <div class="cv-skill-row">
+        <dt>{{ s.label }}</dt>
+        <dd>{% for item in s.items %}{% if not loop.first %} <span class="sep" aria-hidden="true">|</span> {% endif %}{{ item }}{% endfor %}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="cv-sec" id="misc" aria-labelledby="h-misc">
+    <h2 class="cv-sec-h" id="h-misc">Miscellaneous</h2>
+    <ul class="cv-list">
+      {%- for m in cv.misc %}
+      <li>{{ m | safe }}</li>
+      {%- endfor %}
+      <li>Write about AI safety, inference, and privacy at <a href="/blog.html"><b>dvynsh.org</b></a>: {{ collections.blog.length }} posts so far, including a four-part series on differential privacy, from definition to DP-SGD.</li>
+    </ul>
+  </section>
+
+  <footer class="cv-foot">
+    <span>Updated {{ cv.updated }}</span>
+    <span>{{ cv.firstName }} {{ cv.lastName }} · CV</span>
+    <span>dvynsh.org/cv.html</span>
+  </footer>
+</article>
+
+<script>
+  (function () {
+    var e = 'kumardivy1999' + '@' + 'gmail.com';
+    var m = document.getElementById('cv-mail');
+    if (m) {
+      m.href = 'mailto:' + e;
+      m.textContent = e;
+    }
+    var c = document.getElementById('cv-copy');
+    if (c && navigator.clipboard) {
+      c.hidden = false;
+      var t = 0;
+      c.addEventListener('click', function () {
+        navigator.clipboard.writeText(e).then(function () {
+          c.textContent = 'Copied!';
+          c.classList.add('is-done');
+          clearTimeout(t);
+          t = setTimeout(function () { c.textContent = 'Copy email'; c.classList.remove('is-done'); }, 2400);
+        });
+      });
+    }
+    var p = document.getElementById('cv-print');
+    if (p) p.addEventListener('click', function () { window.print(); });
+  })();
+</script>

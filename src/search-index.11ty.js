@@ -130,7 +130,7 @@ class SearchIndex {
     // ---- Contact / CV
     const site = data.site;
     add({ t: "Write to me by email; I am happy to talk about AI safety, efficiency and privacy.", k: "email contact reach mail talk collaborate hire write", u: "email:", s: "Email · write to me", g: "contact" });
-    add({ t: "My CV, as a PDF.", k: "cv resume curriculum vitae pdf", u: "/assets/cv.pdf", s: "CV · PDF", g: "contact" });
+    add({ t: "My CV, on the web (printable to PDF).", k: "cv resume curriculum vitae pdf", u: "/cv.html", s: "CV", g: "contact" });
     (site.links || []).filter(l => l.url && l.icon !== "cv").forEach(l => add({ t: `${l.text}: ${l.url.replace(/^https?:\/\//, "")}`, k: `${l.text} profile social`, u: l.url, s: l.text, g: "contact" }));
 
     // ---- Profile: the facts composed answers ("who is he", "what can he do") are

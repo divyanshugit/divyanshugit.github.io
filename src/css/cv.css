@@ -1,0 +1,477 @@
+/* ==========================================================================
+   CV: Awesome-CV document sheet in the "pencil" palette, with a crisp
+   2-page A4 @media print stylesheet for Save-as-PDF straight from the web.
+   ========================================================================== */
+.cv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin: -18px 0 22px;
+}
+.cv-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+.cv-jump .sep {
+  margin: 0 7px;
+  color: var(--text-3);
+}
+.cv-jump a:not(.btn) {
+  color: var(--text-2);
+  text-decoration: none;
+}
+.cv-jump a:not(.btn):hover {
+  color: var(--text);
+}
+.cv-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cv-copy {
+  display: inline-flex;
+  align-items: center;
+  font: 500 13px/1 var(--sans);
+  color: var(--text-2);
+  background: none;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  padding: 7px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .14s, border-color .14s;
+}
+.cv-copy:hover {
+  color: var(--text);
+  border-color: var(--text-2);
+}
+.cv-copy.is-done {
+  color: var(--link);
+  border-color: var(--link);
+}
+.cv-print {
+  font-size: 13px;
+  padding: 8px 15px;
+}
+
+/* The document sheet */
+.cv-sheet {
+  --sheet-bg: color-mix(in srgb, var(--bg) 42%, #ffffff);
+  background: var(--sheet-bg);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 44px 48px 34px;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--text) 6%, transparent);
+  font-variant-numeric: lining-nums;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cv-sheet {
+    --sheet-bg: color-mix(in srgb, var(--text) 3.5%, var(--bg));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+  }
+}
+:root[data-theme="dark"] .cv-sheet {
+  --sheet-bg: color-mix(in srgb, var(--text) 3.5%, var(--bg));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+}
+
+/* Header (centered Awesome-CV masthead) */
+.cv-head {
+  text-align: center;
+  margin: 0 0 22px;
+}
+.cv-name {
+  margin: 0;
+  font: 400 44px/1.05 var(--serif);
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.cv-first {
+  color: var(--text-2);
+}
+.cv-pos {
+  margin: 6px 0 0;
+  font: 600 11.5px/1.3 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.cv-contact {
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px 0;
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.cv-contact .sep {
+  margin: 0 9px;
+  color: var(--rule-2);
+}
+.cv-contact a:not(.btn) {
+  color: var(--text);
+  text-decoration: none;
+}
+.cv-contact a:not(.btn):hover {
+  color: var(--text);
+}
+
+/* Sections & extending horizontal rule (Awesome-CV signature) */
+.cv-sec {
+  margin: 22px 0 0;
+  scroll-margin-top: 22px;
+}
+.cv-sec-h {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 11px;
+  font: 400 22px/1.15 var(--serif);
+  color: var(--text);
+}
+.cv-sec-h::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--rule-2);
+  transform: translateY(-2px);
+}
+.cv-sub-h {
+  margin: 12px 0 6px;
+  font: 700 13.5px/1.3 var(--sans);
+  color: var(--text);
+}
+.cv-sec-h + .cv-sub-h {
+  margin-top: 6px;
+}
+
+/* Entries (Experience, Education, Projects, Open Source) */
+.cv-entry {
+  margin: 0 0 15px;
+}
+.cv-entry:last-child {
+  margin-bottom: 0;
+}
+.cv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.cv-org {
+  font: 700 14.5px/1.35 var(--sans);
+  color: var(--text);
+}
+.cv-org a:not(.btn) {
+  color: var(--text);
+  text-decoration: none;
+}
+.cv-org a:not(.btn):hover {
+  color: var(--text);
+}
+.cv-loc {
+  font: italic 400 13px/1.35 var(--sans);
+  color: var(--text-2);
+  text-align: right;
+  flex: none;
+}
+.cv-row--sub {
+  margin: 1px 0 5px;
+}
+.cv-role {
+  font: 500 11.5px/1.35 var(--sans);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.cv-dates {
+  font: italic 400 12.2px/1.35 var(--sans);
+  color: var(--text-3);
+  text-align: right;
+  flex: none;
+}
+
+/* Bullet lists */
+.cv-list {
+  margin: 0;
+  padding: 0 0 0 16px;
+  font-size: 13.8px;
+  line-height: 1.54;
+  color: var(--text-2);
+}
+.cv-list li {
+  margin: 0 0 4.5px;
+}
+.cv-list li:last-child {
+  margin-bottom: 0;
+}
+.cv-list b,
+.cv-list strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.cv-list a:not(.btn) {
+  color: var(--link);
+  text-decoration-color: color-mix(in srgb, var(--link) 32%, transparent);
+}
+.cv-pubs {
+  font-size: 13.4px;
+  line-height: 1.5;
+}
+.cv-pubs li {
+  margin-bottom: 5px;
+}
+.cv-pubs a.cv-pub-t:not(.btn) {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, var(--link) 30%, transparent);
+}
+.cv-pdf {
+  font-size: 12.2px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cv-note:not(.btn) {
+  font-size: 12px;
+  color: var(--text-3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cv-note:not(.btn):hover {
+  color: var(--text);
+}
+.cv-fn {
+  margin: 7px 0 0;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* Skills grid */
+.cv-skills {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13.6px;
+  line-height: 1.5;
+}
+.cv-skill-row {
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: baseline;
+}
+.cv-skill-row dt {
+  text-align: left;
+  font-weight: 700;
+  color: var(--text);
+}
+.cv-skill-row dd {
+  margin: 0;
+  color: var(--text-2);
+}
+.cv-skill-row .sep {
+  margin: 0 3px;
+  color: var(--rule-2);
+}
+
+/* Sheet footer */
+.cv-foot {
+  margin-top: 26px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 500 11px/1.2 var(--sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .cv-bar {
+    margin: -8px 0 18px;
+  }
+  .cv-sheet {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .cv-name {
+    font-size: 36px;
+  }
+  .cv-row {
+    flex-direction: column;
+    gap: 1px;
+  }
+  .cv-loc,
+  .cv-dates {
+    text-align: left;
+  }
+  .cv-skill-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .cv-skill-row dt {
+    text-align: left;
+  }
+  .cv-foot {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* ==========================================================================
+   PRINT / SAVE AS PDF — crisp white A4 2-page CV matching Awesome-CV
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 0.72cm 1.05cm;
+}
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --bg: #ffffff;
+    --text: #1c1c1c;
+    --text-2: #444444;
+    --text-3: #666666;
+    --link: #1c1c1c;
+    --rule: #d4d4d4;
+    --rule-2: #888888;
+    --mark: transparent;
+    color-scheme: light;
+  }
+  .skip,
+  .bar,
+  .foot,
+  .cv-bar,
+  .cv-note {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1c1c1c !important;
+    font-size: 7.8pt;
+    line-height: 1.26;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .wrap {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cv-sheet {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+  .cv-head {
+    margin: 0 0 6pt;
+  }
+  .cv-name {
+    font-size: 21pt;
+  }
+  .cv-pos {
+    font-size: 6.8pt;
+    margin-top: 1.5pt;
+  }
+  .cv-contact {
+    font-size: 7.3pt;
+    margin-top: 3pt;
+  }
+  .cv-sec {
+    margin-top: 6.5pt;
+  }
+  .cv-sec-h {
+    font-size: 11.8pt;
+    margin-bottom: 3.5pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .cv-sub-h {
+    font-size: 7.9pt;
+    margin: 3.5pt 0 2pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .cv-entry {
+    margin-bottom: 4.8pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .cv-org {
+    font-size: 8.3pt;
+  }
+  .cv-loc {
+    font-size: 7.5pt;
+  }
+  .cv-role {
+    font-size: 6.7pt;
+  }
+  .cv-dates {
+    font-size: 7.1pt;
+  }
+  .cv-row--sub {
+    margin: 0.5pt 0 2pt;
+  }
+  .cv-list {
+    font-size: 7.45pt;
+    line-height: 1.26;
+    padding-left: 11pt;
+  }
+  .cv-list li {
+    margin-bottom: 1.3pt;
+  }
+  .cv-pubs {
+    font-size: 7.2pt;
+    line-height: 1.24;
+  }
+  .cv-pubs li {
+    margin-bottom: 1.2pt;
+  }
+  .cv-pdf {
+    font-size: 6.9pt;
+    color: #444444 !important;
+  }
+  .cv-fn {
+    font-size: 6.6pt;
+    margin-top: 2pt;
+  }
+  .cv-skills {
+    font-size: 7.45pt;
+    line-height: 1.28;
+    gap: 1.5pt;
+  }
+  .cv-skill-row {
+    grid-template-columns: 58pt minmax(0, 1fr);
+    column-gap: 8pt;
+  }
+  .cv-list a:not(.btn),
+  .cv-pubs a.cv-pub-t:not(.btn),
+  .cv-org a:not(.btn),
+  .cv-contact a:not(.btn) {
+    text-decoration: none !important;
+    color: #1c1c1c !important;
+  }
+  .cv-foot {
+    margin-top: 8pt;
+    padding-top: 4pt;
+    font-size: 6.5pt;
+  }
+}
